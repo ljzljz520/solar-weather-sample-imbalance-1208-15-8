@@ -1,0 +1,5 @@
+# 面板核心仅依赖 NumPy（Web 与数据格式均为 Python 标准库）。
+# 当前环境已将 numpy 1.26.4 (cp311 aarch64 wheel) 解压到 .vendor/，
+# pv_panel 包会自动把 .vendor 加入 sys.path，无需安装即可运行。
+# 如需自行安装：python3 -m pip install -r requirements.txt
+numpy==1.26.4

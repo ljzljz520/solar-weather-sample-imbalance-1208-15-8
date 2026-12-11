@@ -1,0 +1,222 @@
+{
+  "generated_at_utc": "2026-12-11T05:50:53.457386+00:00",
+  "host": {
+    "cpu_count": 10,
+    "affinity_before": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "affinity_after": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "NUMEXPR_NUM_THREADS": "4",
+    "VECLIB_MAXIMUM_THREADS": "4"
+  },
+  "numpy_version": "1.26.4",
+  "params": {
+    "sunny_per_rain": 19,
+    "epochs": 8,
+    "seats": 4,
+    "batch_days": 16,
+    "lr": 0.003,
+    "hidden": [
+      64,
+      64
+    ],
+    "model_seed": 20260101,
+    "batch_seed": 20260202
+  },
+  "mix": {
+    "sunny_days": 1900,
+    "rainy_days": 100,
+    "total_days": 2000,
+    "sunny_per_rain": 19,
+    "rain_fraction": 0.05,
+    "sunny_oversampled": false
+  },
+  "acceptance": {
+    "metric": "20 场留出阵雨片段的峰谷综合误差（峰值误差与谷值误差的均值，单位 kW）",
+    "equiv_gap_limit_kw": 0.03,
+    "max_gap_vs_central_kw": 1.0658141036401503e-14,
+    "max_gap_rounded_10": 0.0,
+    "curve_point_max_diff_kw": 1.9539925233402755e-13,
+    "curve_diff_by_layout": {
+      "rain_seat": 1.2789769243681803e-13,
+      "rain_split": 1.9539925233402755e-13
+    },
+    "equiv_pass": true,
+    "train_time_limit_s": 15.0,
+    "max_train_time_s": 2.0519,
+    "time_pass": true,
+    "overall_pass": true
+  },
+  "backtest_wall_s": 5.126,
+  "configs": {
+    "central": {
+      "label": "集中训练参照",
+      "layout": "central",
+      "n_seats": 1,
+      "train_time_s": 1.5917,
+      "n_steps": 1000,
+      "metrics": {
+        "peak_err_kw": 2.972895,
+        "valley_err_kw": 4.609742,
+        "peak_valley_err_kw": 3.791319,
+        "rmse_kw": 5.216001,
+        "mae_kw": 4.312256,
+        "n_segments": 20.0,
+        "max_segment_pv_err_kw": 9.745456
+      },
+      "gap_vs_central_kw": 0.0,
+      "rmse_history_kw": [
+        3.2956,
+        2.8218,
+        2.6453,
+        2.3842,
+        2.2778,
+        2.2474,
+        2.1589,
+        2.1497
+      ],
+      "seat_map": [
+        {
+          "seat": 1,
+          "sunny_days": 1900,
+          "rainy_days": 100,
+          "total_days": 2000,
+          "row_points": 192000
+        }
+      ]
+    },
+    "rain_seat": {
+      "label": "摆法A：雨天全塞一个席位",
+      "layout": "rain_concentrated",
+      "n_seats": 4,
+      "train_time_s": 2.0519,
+      "n_steps": 1000,
+      "metrics": {
+        "peak_err_kw": 2.972895,
+        "valley_err_kw": 4.609742,
+        "peak_valley_err_kw": 3.791319,
+        "rmse_kw": 5.216001,
+        "mae_kw": 4.312256,
+        "n_segments": 20.0,
+        "max_segment_pv_err_kw": 9.745456
+      },
+      "gap_vs_central_kw": 0.0,
+      "rmse_history_kw": [
+        3.2956,
+        2.8218,
+        2.6453,
+        2.3842,
+        2.2778,
+        2.2474,
+        2.1589,
+        2.1497
+      ],
+      "seat_map": [
+        {
+          "seat": 1,
+          "sunny_days": 475,
+          "rainy_days": 100,
+          "total_days": 575,
+          "row_points": 55200
+        },
+        {
+          "seat": 2,
+          "sunny_days": 475,
+          "rainy_days": 0,
+          "total_days": 475,
+          "row_points": 45600
+        },
+        {
+          "seat": 3,
+          "sunny_days": 475,
+          "rainy_days": 0,
+          "total_days": 475,
+          "row_points": 45600
+        },
+        {
+          "seat": 4,
+          "sunny_days": 475,
+          "rainy_days": 0,
+          "total_days": 475,
+          "row_points": 45600
+        }
+      ]
+    },
+    "rain_split": {
+      "label": "摆法B：雨天四席均分",
+      "layout": "rain_even",
+      "n_seats": 4,
+      "train_time_s": 1.4568,
+      "n_steps": 1000,
+      "metrics": {
+        "peak_err_kw": 2.972895,
+        "valley_err_kw": 4.609742,
+        "peak_valley_err_kw": 3.791319,
+        "rmse_kw": 5.216001,
+        "mae_kw": 4.312256,
+        "n_segments": 20.0,
+        "max_segment_pv_err_kw": 9.745456
+      },
+      "gap_vs_central_kw": 0.0,
+      "rmse_history_kw": [
+        3.2956,
+        2.8218,
+        2.6453,
+        2.3842,
+        2.2778,
+        2.2474,
+        2.1589,
+        2.1497
+      ],
+      "seat_map": [
+        {
+          "seat": 1,
+          "sunny_days": 475,
+          "rainy_days": 25,
+          "total_days": 500,
+          "row_points": 48000
+        },
+        {
+          "seat": 2,
+          "sunny_days": 475,
+          "rainy_days": 25,
+          "total_days": 500,
+          "row_points": 48000
+        },
+        {
+          "seat": 3,
+          "sunny_days": 475,
+          "rainy_days": 25,
+          "total_days": 500,
+          "row_points": 48000
+        },
+        {
+          "seat": 4,
+          "sunny_days": 475,
+          "rainy_days": 25,
+          "total_days": 500,
+          "row_points": 48000
+        }
+      ]
+    }
+  }
+}
